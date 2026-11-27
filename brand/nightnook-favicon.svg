@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1080 1080">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="55%" r="65%">
+      <stop offset="0%" stop-color="#1E2742"/>
+      <stop offset="100%" stop-color="#0E1322"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="85%" r="75%">
+      <stop offset="0%" stop-color="#F2A65A" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#F2A65A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F2A65A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2A65A" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#F2A65A" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="arch">
+      <path d="M340 820 V470 A200 200 0 0 1 740 470 V820 Z"/>
+    </clipPath>
+    <mask id="crescent">
+      <rect width="1080" height="1080" fill="black"/>
+      <circle cx="540" cy="500" r="105" fill="white"/>
+      <circle cx="588" cy="462" r="92" fill="black"/>
+    </mask>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <g transform="translate(540 555) scale(1.45) translate(-540 -560)">
+    <!-- outer glow around doorway -->
+  <path d="M340 820 V470 A200 200 0 0 1 740 470 V820 Z" fill="#F2A65A" opacity="0.25" filter="url(#soft)"/>
+  <!-- doorway interior -->
+  <path d="M340 820 V470 A200 200 0 0 1 740 470 V820 Z" fill="#141B2D"/>
+  <rect x="300" y="250" width="480" height="600" fill="url(#glow)" clip-path="url(#arch)"/>
+  <!-- moon halo -->
+  <circle cx="540" cy="500" r="170" fill="url(#halo)"/>
+  <!-- crescent -->
+  <rect width="1080" height="1080" fill="#F6EFE6" mask="url(#crescent)"/>
+  <!-- doorway frame -->
+  <path d="M340 820 V470 A200 200 0 0 1 740 470 V820" fill="none" stroke="#F2A65A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- floor line -->
+  <line x1="290" y1="820" x2="790" y2="820" stroke="#F2A65A" stroke-width="22" stroke-linecap="round"/>
+  </g>
+</svg>
